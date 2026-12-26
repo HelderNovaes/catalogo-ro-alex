@@ -15,9 +15,9 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="RO-ALEX, Experiencia en Pernos SRL">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
   <script defer src="products.js"></script>
-  <script defer src="app.js?v=2"></script>
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -68,6 +68,9 @@
     <p id="group"></p>
     <h2 id="product-name"></h2>
     <button id="add-detail" class="add">+ Añadir a cotización</button>
+    <label class="notes">Observaciones (opcional)
+      <textarea id="single-notes" rows="2" maxlength="500" placeholder="Medidas, cantidades u otros detalles"></textarea>
+    </label>
     <a id="single" class="whatsapp" target="_blank" rel="noopener">
       <svg aria-hidden="true"><use href="#whatsapp"/></svg>
       Consultar precio por WhatsApp
@@ -79,6 +82,9 @@
     <h2 id="quote-title">Mi cotización</h2>
     <p id="empty">Añade productos del catálogo para cotizarlos por WhatsApp.</p>
     <ul id="items"></ul>
+    <label class="notes" hidden>Observaciones (opcional)
+      <textarea id="quote-notes" rows="2" maxlength="500" placeholder="Medidas, entrega u otros detalles"></textarea>
+    </label>
     <a id="send" class="whatsapp" target="_blank" rel="noopener" hidden>
       <svg aria-hidden="true"><use href="#whatsapp"/></svg>
       Enviar por WhatsApp

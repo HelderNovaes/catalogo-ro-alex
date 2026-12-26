@@ -7,12 +7,16 @@ const dialog = document.querySelector('#details');
 const quote = document.querySelector('#quote');
 const items = document.querySelector('#items');
 const send = document.querySelector('#send');
+const single = document.querySelector('#single');
+const singleNotes = document.querySelector('#single-notes');
+const quoteNotes = document.querySelector('#quote-notes');
 const total = document.querySelector('#total');
 const selection = new Map();
 const storageKey = 'ro-alex-quote';
 
 try {
   const saved = JSON.parse(sessionStorage.getItem(storageKey) || '{}');
+  if (typeof saved.notes === 'string') quoteNotes.value = saved.notes;
   for (const product of products) {
     const quantity = saved[product.image];
     if (Number.isSafeInteger(quantity) && quantity > 0) selection.set(product, quantity);
@@ -21,7 +25,12 @@ try {
   // La selección sigue disponible en memoria si el navegador bloquea el almacenamiento.
 }
 
-function whatsapp(message) {
+function whatsapp(lines, notes) {
+  const request = lines.length === 1
+    ? 'Me gustaría saber el precio y la disponibilidad de este producto.'
+    : 'Me gustaría saber los precios y la disponibilidad de estos productos.';
+  let message = '¡Hola! ' + request + '\n\n' + lines.join('\n');
+  if (notes.trim()) message += '\n\nObservaciones: ' + notes.trim();
   return 'https://wa.me/59177336232?text=' + encodeURIComponent(message);
 }
 
@@ -35,7 +44,10 @@ function updateQuote() {
   }
   send.hidden = !selection.size;
   document.querySelector('#empty').hidden = !!selection.size;
-  send.href = whatsapp(lines.join('\n'));
+  quoteNotes.closest('label').hidden = !selection.size;
+  if (!selection.size) quoteNotes.value = '';
+  saved.notes = quoteNotes.value;
+  send.href = whatsapp(lines, saved.notes);
   try {
     sessionStorage.setItem(storageKey, JSON.stringify(saved));
   } catch {
@@ -47,6 +59,7 @@ function updateQuote() {
     button.classList.toggle('selected', !!quantity);
   }
 }
+quoteNotes.addEventListener('input', updateQuote);
 
 function addProduct(product) {
   selection.set(product, (selection.get(product) || 0) + 1);
@@ -109,8 +122,15 @@ for (const name of new Set(products.map(product => product.category))) {
 }
 
 function showProduct(product) {
-  document.querySelector('#single').href = whatsapp(product.name);
+  singleNotes.value = '';
+  single.href = whatsapp([product.name], '');
+  singleNotes.oninput = () => {
+    single.href = whatsapp([product.name], singleNotes.value);
+  };
   document.querySelector('#add-detail').onclick = () => {
+    if (singleNotes.value.trim()) {
+      quoteNotes.value = [quoteNotes.value.trim(), singleNotes.value.trim()].filter(Boolean).join('\n');
+    }
     addProduct(product);
     dialog.close();
     openQuote();
