@@ -5,17 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Catálogo de productos | RO-ALEX</title>
   <meta name="description" content="Encuentra pernos, tuercas, arandelas, tornillos y herramientas de RO-ALEX por categoría o nombre.">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="products.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=2"></script>
 </head>
 <body>
-  <header class="wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="whatsapp" viewBox="0 0 24 24">
+      <path d="M3.4 16.9 2 22l5.3-1.4A10 10 0 1 0 3.4 16.9Z"/>
+      <path d="M8 6.8c-.5 0-1.6 1-1.6 2.5 0 3.2 5.2 8.4 8.6 8.4 1.4 0 2.7-1.1 2.7-2.3 0-.5-2.8-1.8-3.2-1.8-.5 0-1.1 1.3-1.5 1.3-1.2-.3-3.4-2.4-3.8-3.6 0-.4 1.1-1 1.1-1.5 0-.4-.9-3-1.4-3Z" fill="currentColor" stroke="none"/>
+    </symbol>
+  </svg>
+  <header>
+    <div class="wrap">
     <img class="brand" src="assets/logo.webp" alt="RO-ALEX, Experiencia en Pernos SRL">
-    <a class="download" href="catalogo.pdf" download="Catalogo-RO-ALEX.pdf">
+    <a class="download" href="catalogo.pdf" download="Catalogo-RO-ALEX.pdf" aria-label="Descargar PDF">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
-      Descargar PDF
+      <span>Descargar PDF</span>
     </a>
+    <button id="open-quote" class="whatsapp" aria-haspopup="dialog">
+      <svg aria-hidden="true"><use href="#whatsapp"/></svg>
+      Cotizar <span id="total">0</span>
+    </button>
+    </div>
   </header>
   <main>
     <div class="banner">
@@ -40,12 +52,28 @@
       <noscript>Activa JavaScript para buscar productos o descarga el catálogo en PDF.</noscript>
     </div>
   </main>
-  <dialog aria-labelledby="product-name">
+  <dialog id="details" aria-labelledby="product-name">
     <form method="dialog"><button aria-label="Cerrar">×</button></form>
     <img id="photo" alt="">
     <p id="group"></p>
     <h2 id="product-name"></h2>
+    <button id="add-detail" class="add">+ Añadir a cotización</button>
+    <a id="single" class="whatsapp" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#whatsapp"/></svg>
+      Consultar precio por WhatsApp
+    </a>
     <a id="page" target="_blank" rel="noopener"></a>
+  </dialog>
+  <dialog id="quote" aria-labelledby="quote-title">
+    <form method="dialog"><button aria-label="Cerrar">×</button></form>
+    <h2 id="quote-title">Mi cotización</h2>
+    <p id="empty">Añade productos del catálogo para cotizarlos por WhatsApp.</p>
+    <ul id="items"></ul>
+    <a id="send" class="whatsapp" target="_blank" rel="noopener" hidden>
+      <svg aria-hidden="true"><use href="#whatsapp"/></svg>
+      Enviar por WhatsApp
+    </a>
+    <form method="dialog"><button class="continue">Seguir eligiendo</button></form>
   </dialog>
 </body>
 </html>
