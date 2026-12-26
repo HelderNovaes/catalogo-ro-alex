@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de productos | RO-ALEX</title>
+  <meta name="description" content="Encuentra pernos, tuercas, arandelas, tornillos y herramientas de RO-ALEX por categoría o nombre.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="products.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <img class="brand" src="assets/logo.webp" alt="RO-ALEX, Experiencia en Pernos SRL">
+    <a class="download" href="catalogo.pdf" download="Catalogo-RO-ALEX.pdf">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+      Descargar PDF
+    </a>
+  </header>
+  <main>
+    <div class="banner">
+      <div class="wrap"><h1>Catálogo de productos</h1></div>
+    </div>
+    <div class="wrap">
+      <section class="filters" aria-label="Buscar productos">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="query" placeholder="Buscar por producto, tipo o medida" aria-label="Buscar por producto, tipo o medida">
+        </label>
+        <label class="category">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+          <select id="category" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+        </label>
+      </section>
+      <div class="summary">
+        <h2 id="count" role="status"></h2>
+        <button id="clear" hidden>Limpiar filtros</button>
+      </div>
+      <div id="results"></div>
+      <noscript>Activa JavaScript para buscar productos o descarga el catálogo en PDF.</noscript>
+    </div>
+  </main>
+  <dialog aria-labelledby="product-name">
+    <form method="dialog"><button aria-label="Cerrar">×</button></form>
+    <img id="photo" alt="">
+    <p id="group"></p>
+    <h2 id="product-name"></h2>
+    <a id="page" target="_blank" rel="noopener"></a>
+  </dialog>
+</body>
+</html>
